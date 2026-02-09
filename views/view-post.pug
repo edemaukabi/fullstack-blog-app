@@ -1,0 +1,22 @@
+extends layout
+
+block content
+  article.post-full
+    if post.thumbnail
+      img.post-hero(src=post.thumbnail, alt=post.title)
+
+    h1= post.title
+
+    - const authorName = post.author ? (post.author.name || post.author.username || 'Unknown') : 'Unknown';
+    - const formattedDate = new Date(post.createdAt).toLocaleString();
+
+    p.meta by #{authorName} • #{formattedDate}
+
+    .post-content
+      pre= post.content
+
+  if user && post.author && user._id.toString() === post.author._id.toString()
+    .actions
+      a.btn-secondary(href=`/posts/${post._id}/edit`) Edit
+      form(method='POST', action=`/posts/${post._id}?_method=DELETE`, style='display:inline')
+        button.btn-danger(type='submit') Delete

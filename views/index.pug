@@ -1,0 +1,43 @@
+extends layout
+
+block content
+  // --- Hero Section ---
+  section.hero
+    .hero-inner
+      h1 A modern, simple blog
+      p.tagline Publish ideas, share code, tell stories.
+      if !user
+        a.cta.btn-primary(href='/register') Get Started
+      else
+        a.cta.btn-secondary(href='/posts/new') Write a Post
+
+  // --- Latest Posts Section ---
+  section.posts
+    h2.section-title Latest Posts
+    if posts && posts.length
+      .grid
+        each post in posts
+          article.card
+            if post.thumbnail
+              img.thumb(src=post.thumbnail, alt=post.title)
+            else
+              img.thumb(src='/images/default-thumb.png', alt='default')
+            .card-body
+              h3.card-title
+                a(href=`/posts/${post._id}`)= post.title
+              p.meta
+                - var authorName = (post.author && (post.author.name || post.author.username)) || 'Unknown';
+                - var created = new Date(post.createdAt).toLocaleDateString();
+                | by #{authorName} • #{created}
+              p.excerpt
+                = post.content.substring(0, 140)
+                if post.content.length > 140
+                  | ...
+              a.readmore(href=`/posts/${post._id}`) Read more →
+    else
+      .no-posts
+        p No posts yet.
+        if user
+          a.cta.btn-primary(href='/posts/new') Be the first to write
+        else
+          a.cta.btn-primary(href='/register') Create an account and start writing

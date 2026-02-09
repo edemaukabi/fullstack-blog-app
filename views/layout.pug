@@ -1,0 +1,33 @@
+doctype html
+html
+  head
+    meta(charset="utf-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    title= title || 'My Blog'
+    link(rel="stylesheet" href="/css/style.css")
+  body
+    header.site-header
+      .container
+        a.brand(href='/') My Blog
+        nav
+          ul
+            li: a(href='/') Home
+            if !user
+              li: a(href='/login') Login
+              li: a(href='/register') Register
+            else
+              li: a(href='/posts/new') Create Post
+              li: a(href='/posts/dashboard') My Posts
+              li: a(href='/logout') Logout
+              li.welcome Hello #{user.name || user.username}
+    if success.length
+      each msg in success
+        .flash.flash-success= msg
+    if error.length
+      each msg in error
+        .flash.flash-error= msg
+    main.container
+      block content
+    footer.site-footer
+      .container
+        p © #{new Date().getFullYear()} My Blog — Built with ❤️

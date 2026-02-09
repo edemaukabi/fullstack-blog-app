@@ -1,0 +1,16 @@
+extends layout
+
+block content
+  .form-wrap
+    h2 Register
+    form(method='POST' action='/register')
+      label(for='username') Username
+      input#username(type='text' name='username' required)
+      label(for='name') Name (optional)
+      input#name(type='text' name='name' )
+      label(for='password') Password
+      input#password(type='password' name='password' required)
+      button.btn(type='submit') Create account
+    p.auth-note
+      | Already have an account?
+      a(href='/login') Login

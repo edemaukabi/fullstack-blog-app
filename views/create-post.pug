@@ -1,0 +1,15 @@
+extends layout
+
+block content
+  .form-wrap
+    h2 Create post
+    form(method='POST' action='/posts' enctype='multipart/form-data')
+      label(for='title') Title
+      input#title(type='text' name='title' required)
+      label(for='thumbnail') Thumbnail image (optional)
+      input#thumbnail(type='file' name='thumbnail' accept='image/*')
+      label(for='thumbnailUrl') — or thumbnail URL
+      input#thumbnailUrl(type='url' name='thumbnailUrl' placeholder='https://example.com/image.jpg')
+      label(for='content') Content
+      textarea#content(name='content' rows='10' required)
+      button.btn(type='submit') Publish

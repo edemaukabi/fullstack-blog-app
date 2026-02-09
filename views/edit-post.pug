@@ -1,0 +1,15 @@
+extends layout
+
+block content
+  .form-wrap
+    h2 Edit post
+    form(method='POST' action=`/posts/${post._id}?_method=PUT` enctype='multipart/form-data')
+      label(for='title') Title
+      input#title(type='text' name='title' required value=post.title)
+      label(for='thumbnail') Upload new thumbnail (optional)
+      input#thumbnail(type='file' name='thumbnail' accept='image/*')
+      label(for='thumbnailUrl') — or thumbnail URL
+      input#thumbnailUrl(type='url' name='thumbnailUrl' value=post.thumbnail)
+      label(for='content') Content
+      textarea#content(name='content' rows='10')= post.content
+      button.btn(type='submit') Update

@@ -1,0 +1,25 @@
+express-blog/
+├─ package.json
+├─ .env.example
+├─ app.js
+├─ models/
+│ ├─ User.js
+│ └─ Post.js
+├─ routes/
+│ ├─ index.js # homepage, posts
+│ ├─ auth.js # register/login/logout
+│ ├─ posts.js # post creation/edit/delete (views)
+│ └─ api.js # /api endpoints
+├─ middleware/
+│ └─ auth.js
+├─ views/
+│ ├─ layout.pug
+│ ├─ index.pug
+│ ├─ register.pug
+│ ├─ login.pug
+│ ├─ new_post.pug
+│ ├─ edit_post.pug
+│ └─ post.pug
+├─ public/
+│ └─ css/style.css
+└─ README.md

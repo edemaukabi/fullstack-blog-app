@@ -1,0 +1,17 @@
+extends layout
+
+block content
+  h2 My posts
+  if posts && posts.length
+    each post in posts
+      article.post
+        h3
+          a(href=`/posts/${post._id}`)= post.title
+        p.meta Created: #{new Date(post.createdAt).toLocaleDateString()}
+        p
+          a.btn(href=`/posts/${post._id}/edit`) Edit
+          form(method='POST' action=`/posts/${post._id}?_method=DELETE` style='display:inline;margin-left:0.5rem')
+            button.btn-danger(type='submit') Delete
+  else
+    p You haven't created any posts yet.
+    a.cta(href='/posts/new') Create your first post
